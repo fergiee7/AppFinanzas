@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Finanzas Personales</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* Estilos adicionales que podrías necesitar */
+        .card-cycle-report {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .highlight-card {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mi Control de Finanzas</h1>
+
+    <section id="data-tools">
+        <h2>🛠️ Herramientas de Datos</h2>
+        <div class="tool-buttons">
+            <button id="export-btn">Exportar Datos (Respaldo JSON)</button>
+            <label for="import-file" class="button-like">Importar Datos (JSON)</label>
+            <input type="file" id="import-file" accept=".json" style="display:none;">
+        </div>
+        <p class="note">⚠️ La importación reemplazará los datos existentes.</p>
+    </section>
+
+    <section id="card-management">
+        <h2>💳 Administración de Tarjetas de Crédito</h2>
+        <form id="card-form">
+            <label for="card-name">Nombre de la Tarjeta:</label>
+            <input type="text" id="card-name" required>
+            <label for="cut-day">Día de Corte (1-31):</label>
+            <input type="number" id="cut-day" min="1" max="31" required>
+            <label for="payment-day">Día Límite de Pago (1-31):</label>
+            <input type="number" id="payment-day" min="1" max="31" required>
+            <button type="submit">Agregar Tarjeta</button>
+        </form>
+
+        <h3>Mis Tarjetas Guardadas</h3>
+        <ul id="card-list"></ul>
+    </section>
+
+    <section id="payment-entry">
+        <h2>💸 Registrar Pago de Tarjeta</h2>
+        <form id="payment-form">
+            <label for="paid-card">Tarjeta Pagada:</label>
+            <select id="paid-card" required>
+                <option value="">Selecciona una tarjeta</option>
+            </select>
+            <label for="payment-amount">Monto Pagado:</label>
+            <input type="text" id="payment-amount" class="currency" required inputmode="decimal" placeholder="0.00">
+            <label for="payment-date">Fecha del Pago:</label>
+            <input type="date" id="payment-date" required>
+            <button type="submit">Registrar Pago</button>
+        </form>
+    </section>
+    <section id="data-entry">
+        <h2>💰 Añadir Transacción (Ingreso/Gasto)</h2>
+        <form id="transaction-form">
+            <label for="type">Tipo:</label>
+            <select id="type" required>
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+            </select>
+            <label for="description">Descripción:</label>
+            <input type="text" id="description" required>
+            <label for="amount">Monto:</label>
+            <input type="text" id="amount" class="currency" required inputmode="decimal" placeholder="0.00">
+            <label for="category">Categoría:</label>
+            <select id="category" required>
+                <option value="debito">Débito</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="msi">MSI</option>
+                <option value="credito_corte">Crédito al Corte</option>
+                <option value="deuda_pago">Pago de Deuda</option>
+                <option value="general">General</option>
+            </select>
+            <div id="card-select-container" style="display:none;">
+                <label for="used-card">Tarjeta:</label>
+                <select id="used-card"></select>
+            </div>
+            <label for="term" style="display:none;">Plazo (meses):</label>
+            <input type="number" id="term" min="1" max="36" style="display:none;">
+            <label for="date">Fecha:</label>
+            <input type="date" id="date" required>
+            <button type="submit">Agregar Transacción</button>
+        </form>
+    </section>
+
+    <!-- SECCIÓN: AHORROS -->
+    <section id="savings" class="savings-section">
+        <h2>💡 Ahorro</h2>
+        <form id="savings-form">
+            <label for="savings-name">Nombre del Ahorro / Meta:</label>
+            <input type="text" id="savings-name" required placeholder="Ej: Fondo de Emergencia">
+            <label for="savings-amount">Monto Aportado:</label>
+            <input type="text" id="savings-amount" class="currency" required inputmode="decimal" placeholder="0.00">
+            <label for="savings-goal">Meta (opcional):</label>
+            <input type="text" id="savings-goal" class="currency" inputmode="decimal" placeholder="0.00">
+            <label for="savings-date">Fecha:</label>
+            <input type="date" id="savings-date" required>
+            <button type="submit">Agregar Ahorro</button>
+        </form>
+
+        <h3>Mis Ahorros</h3>
+        <div id="savings-total">Total Ahorrado: $0.00</div>
+        <ul id="savings-list"></ul>
+    </section>
+
+    <!-- MENSAJE MOTIVACIONAL al registrar gastos -->
+    <div id="motivation-message" class="note" aria-live="polite"></div>
+
+    <section id="reports">
+        <h2>📊 Resumen y Reportes</h2>
+        
+        <div id="balance">Saldo Actual: $0.00</div>
+        <div id="total-debt" class="debt-display">Deuda Total Pendiente (MSI): $0.00</div> 
+        <div id="cash-balance" class="debt-display">Efectivo: $0.00</div>
+
+        <h3>➡️ Próximo Ciclo de Tarjeta (Vencimiento Inminente)</h3>
+        <div id="next-cycle-report" class="card-cycle-report">
+            <p>Calculando fechas...</p>
+        </div>
+        <h3>🗓️ Total Próximos Pagos de Tarjeta (Conciliación)</h3>
+        <p class="note">Suma de cuotas MSI y gastos de Crédito al Corte para el ciclo actual.</p>
+        <table id="concil-payments-table">
+            <thead>
+                <tr>
+                    <th>Tarjeta</th>
+                    <th>Total Pagos al Corte Estimado</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>🗓️ Proyección de Cuotas MSI a 12 meses</h3>
+        <table id="upcoming-payments-table">
+            <thead>
+                <tr>
+                    <th>Mes/Año</th>
+                    <th>Total Cuotas MSI a Pagar</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>📈 Resumen de Gastos por Mes</h3>
+        <div id="monthly-filter">
+            <label for="month-selector">Seleccionar Mes de Reporte:</label>
+            <select id="month-selector">
+                <option value="">-- Todos los Meses --</option>
+            </select>
+        </div>
+        
+        <table id="monthly-summary-table">
+            <thead>
+                <tr>
+                    <th>Mes/Año</th>
+                    <th>Gasto Total</th>
+                    <th>Ingreso Total</th>
+                    <th>Balance Mensual</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>Detalle de Deudas (MSI y Pendientes)</h3>
+        <ul id="debt-list"></ul>
+
+        <h3>📜 Historial de Pagos a Tarjeta</h3>
+        <table id="payment-history-table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tarjeta</th>
+                    <th>Monto Pagado</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Historial Detallado por Mes y Categoría</h3>
+        <table id="detailed-report-table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                    <th>Tarjeta</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <script src="app.js"></script> 
+
+    <!-- Contenedor para notificaciones tipo toast -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+ 
+ </body>
+ </html>

@@ -1,0 +1,294 @@
+/* Nuevo style.css - Diseño Moderno y UX */
+:root {
+    --color-primary: #007bff; /* Azul vibrante */
+    --color-success: #28a745; /* Verde para saldos positivos */
+    --color-danger: #dc3545; /* Rojo para gastos y deudas */
+    --color-background: #f8f9fa; /* Fondo muy claro */
+    --color-surface: #ffffff; /* Fondo de tarjetas */
+    --color-text: #343a40; /* Texto oscuro */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+h1, h2, h3 {
+    color: var(--color-text);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+/* Estilo para las secciones principales (Cards) */
+#data-entry, #reports, #card-management, #payment-entry {
+    background: var(--color-surface);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* Sombra sutil */
+}
+
+/* Estilo de los Formularios */
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+form input:not([type="submit"]), form select, form button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+form button {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #0056b3;
+}
+
+/* Indicador de Saldo */
+#balance {
+    font-size: 1.8em;
+    font-weight: 700;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #e2f0d9; /* Fondo claro para saldo */
+    color: var(--color-success);
+}
+
+/* Colores de la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: none; /* Quitamos bordes internos */
+    padding: 12px 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+    color: var(--color-text);
+    font-weight: 600;
+    border-bottom: 2px solid #ced4da;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa; /* Rayado suave */
+}
+
+/* Estilos de tipo de transacción */
+.ingreso-row {
+    color: var(--color-success);
+}
+
+.gasto-row {
+    color: var(--color-danger);
+}
+
+/* Lista de Deudas y Tarjetas */
+#debt-list, #card-list {
+    list-style: none;
+    padding: 0;
+}
+
+#debt-list li, #card-list li {
+    background: #fff3cd; /* Color sutil para elementos importantes (Advertencia/Información) */
+    border-left: 5px solid var(--color-danger);
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    display: flex; /* Para alinear el botón de eliminar */
+    justify-content: space-between;
+    align-items: center;
+}
+
+#card-list button {
+    width: auto;
+    padding: 5px 10px;
+    margin: 0;
+    background-color: #6c757d;
+}
+
+/* Contenedor de filtros mensuales */
+#monthly-filter {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #e9f0ff; /* Fondo sutilmente azul para el filtro */
+    border-radius: 8px;
+}
+
+/* Estilos de utilidades y botones de datos */
+.tool-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#data-tools button,
+.button-like {
+    background-color: #6c757d; /* Gris para funciones secundarias */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+#data-tools button:hover,
+.button-like:hover {
+    background-color: #5a6268;
+}
+
+.note {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+/* Sección Ahorros */
+.savings-section {
+    background: #fffef6;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #f1e7c6;
+}
+
+#savings-total {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #155724;
+}
+
+.motivation {
+    margin-top: 6px;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #0f5132;
+}
+
+/* --- REGLA DE DEPURACIÓN CRÍTICA --- */
+/* Esta regla fuerza al formulario a ser visible sin importar reglas previas */
+#transaction-form {
+    /* Muestra el formulario completo */
+    display: block !important; 
+    /* Asegura que no está oculto por tamaño */
+    height: auto !important;
+    /* Asegura que no está fuera de la pantalla */
+    position: static !important; 
+    /* Asegura que el contenido sea visible */
+    visibility: visible !important;
+    /* Para ver si el formulario existe, añadir un color de fondo */
+    background-color: white !important; /* Rojo claro para depuración */
+    padding: 10px !important;
+}
+/* ------------------------------------- */
+
+/* Contenedor para notificaciones tipo toast */
+#toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Estilos para los mensajes de toast */
+.toast {
+  min-width: 220px;
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  font-weight: 600;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success { background: var(--color-success); }
+.toast.error   { background: var(--color-danger); }
+.toast.info    { background: #6c757d; color: #fff; }
+
+/* Fin de los estilos generales */
+
+/* Estilos específicos para el módulo de Finanzas */
+
+/* --- Estilos para el formulario de transacciones --- */
+#transaction-form {
+    /* Ya no es necesario el estilo de depuración aquí */
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Campos del formulario */
+#transaction-form input,
+#transaction-form select {
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 1em;
+    color: #495057;
+    transition: border-color 0.3s;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+/* Botón de envío del formulario */
+#transaction-form button {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+#transaction-form button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Fin de los estilos específicos --- */
